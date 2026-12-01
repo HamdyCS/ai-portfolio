@@ -101,7 +101,7 @@ export function HeroSection() {
               </Link>
               <a
                 href={cv}
-                download="hamdy-khaled-fullstack-developer-cv.pdf"
+                download
                 className="flex items-center justify-center gap-2 rounded-lg border border-input px-8 py-4 font-bold text-foreground transition-all hover:bg-accent w-50"
               >
                 <Icon name="FiDownload" className="text-[20px]" />
