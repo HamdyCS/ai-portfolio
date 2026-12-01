@@ -1,7 +1,14 @@
 import type { PersonalInfo } from "../types"; 
 
-/** Explicit download filename so the browser never falls back to the hashed asset URL. */
+/** Explicit download filename so the browser never falls back to the URL or a server-supplied name. */
 export const cvFileName = "Hamdy-Khaled-FullStack-Developer-CV.pdf";
+
+/**
+ * Served from `public/cv` (not `src/assets`) so the URL keeps its readable name
+ * instead of Vite's content hash. Keep in sync with the `Content-Disposition`
+ * header for `/cv/*.pdf` in `vercel.json`.
+ */
+export const cvUrl = "/cv/hamdy-khaled-fullstack-developer-cv.pdf";
 
 export const personalInfo: PersonalInfo = {
   name: "Hamdy Khaled",

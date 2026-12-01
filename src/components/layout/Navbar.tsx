@@ -3,11 +3,10 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../../lib/Icon";
 import { LanguageToggle } from "../common/LanguageToggle";
-import { personalInfo, cvFileName } from "../../data/personal";
+import { personalInfo, cvFileName, cvUrl } from "../../data/personal";
 import DarkLogo from "../../assets/DarkLogo.png";
 import { useAtom } from "jotai";
 import themeAtom from "../../atoms/themeAtom";
-import cv from "../../assets/cv/hamdy-khaled-fullstack-developer-cv.pdf";
 
 const navItems = [
   { key: "nav.projects", href: "/projects" },
@@ -83,7 +82,7 @@ export function Navbar() {
 
           <div className="flex items-center md:gap-2 sm:gap-0">
             <a
-              href={cv}
+              href={cvUrl}
               target="_blank"
               download={cvFileName}
               className="hidden md:flex items-center justify-center gap-2 rounded-lg border border-input px-4 py-2 font-bold text-foreground transition-all hover:bg-accent text-[12px] "
@@ -146,7 +145,7 @@ export function Navbar() {
             })}
             <div className="flex justify-center gap-4 mt-2">
               <a
-                href={cv}
+                href={cvUrl}
                 download={cvFileName}
                 className="flex items-center justify-center gap-2 rounded-lg border border-input px-4 py-2 font-bold text-foreground transition-all hover:bg-accent text-[12px]"
               >
