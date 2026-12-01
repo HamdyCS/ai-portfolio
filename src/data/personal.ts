@@ -1,5 +1,8 @@
 import type { PersonalInfo } from "../types"; 
 
+/** Explicit download filename so the browser never falls back to the hashed asset URL. */
+export const cvFileName = "Hamdy-Khaled-FullStack-Developer-CV.pdf";
+
 export const personalInfo: PersonalInfo = {
   name: "Hamdy Khaled",
   nameAr: "حمدي خالد",

@@ -2,7 +2,7 @@ import { useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Icon } from "../../lib/Icon";
-import { personalInfo } from "../../data/personal";
+import { personalInfo, cvFileName } from "../../data/personal";
 import HamdyBlackBG from "../../assets/HamdyBlackBG.png";
 import Container from "../layout/Container";
 import { Link } from "react-router-dom";
@@ -101,7 +101,7 @@ export function HeroSection() {
               </Link>
               <a
                 href={cv}
-                download
+                download={cvFileName}
                 className="flex items-center justify-center gap-2 rounded-lg border border-input px-8 py-4 font-bold text-foreground transition-all hover:bg-accent w-50"
               >
                 <Icon name="FiDownload" className="text-[20px]" />

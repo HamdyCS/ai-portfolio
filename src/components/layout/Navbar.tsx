@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../../lib/Icon";
 import { LanguageToggle } from "../common/LanguageToggle";
-import { personalInfo } from "../../data/personal";
+import { personalInfo, cvFileName } from "../../data/personal";
 import DarkLogo from "../../assets/DarkLogo.png";
 import { useAtom } from "jotai";
 import themeAtom from "../../atoms/themeAtom";
@@ -85,7 +85,7 @@ export function Navbar() {
             <a
               href={cv}
               target="_blank"
-              download
+              download={cvFileName}
               className="hidden md:flex items-center justify-center gap-2 rounded-lg border border-input px-4 py-2 font-bold text-foreground transition-all hover:bg-accent text-[12px] "
             >
               <Icon name="FiDownload" className="text-[14px]" />
@@ -147,7 +147,7 @@ export function Navbar() {
             <div className="flex justify-center gap-4 mt-2">
               <a
                 href={cv}
-                download
+                download={cvFileName}
                 className="flex items-center justify-center gap-2 rounded-lg border border-input px-4 py-2 font-bold text-foreground transition-all hover:bg-accent text-[12px]"
               >
                 <Icon name="FiDownload" className="text-[20px]" />
