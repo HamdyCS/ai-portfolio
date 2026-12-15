@@ -4,5 +4,16 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/cv/(.*)",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Hamdy-Khaled-FullStack-Developer-CV.pdf\""
+        }
+      ]
+    }
   ]
 }
