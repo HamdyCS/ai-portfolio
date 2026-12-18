@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../../lib/Icon";
 import { LanguageToggle } from "../common/LanguageToggle";
 import { personalInfo, cvFileName, cvUrl } from "../../data/personal";
-import DarkLogo from "../../assets/DarkLogo.png";
+import Logo from "../../assets/ProfessionalPhoto.jpeg";
 import { useAtom } from "jotai";
 import themeAtom from "../../atoms/themeAtom";
 
@@ -49,10 +49,12 @@ export function Navbar() {
         <div className="flex items-center justify-between py-4">
           <Link
             to="/"
-            className="flex items-center gap-2 text-sm  md:text-lg  font-bold text-primary-ink text-nowrap"
+            className="flex items-center gap-2 text-sm  md:text-lg  font-bold text-primary-ink text-nowrap "
             aria-label={personalInfo.name}
           >
-            <img src={DarkLogo} alt="DarkLogo" className="w-10 h-10" />
+            <div className="rounded-full overflow-hidden">
+              <img src={Logo} alt="DarkLogo" className="w-10 h-10" />
+            </div>
             {personalInfo.name}
           </Link>
 

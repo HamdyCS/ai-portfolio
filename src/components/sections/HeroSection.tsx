@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Icon } from "../../lib/Icon";
 import { personalInfo, cvFileName, cvUrl } from "../../data/personal";
-import HamdyBlackBG from "../../assets/HamdyBlackBG.png";
+import ProfessionalPhoto from "../../assets/ProfessionalPhoto.jpeg";
 import Container from "../layout/Container";
 import { Link } from "react-router-dom";
 
@@ -132,10 +132,10 @@ export function HeroSection() {
                 <div className="hero-tilt-inner relative h-4/5 w-4/5 overflow-hidden rounded-2xl border border-glassline shadow-2xl">
                   <img
                     alt="Hamdy Khaled Portrait"
-                    className="h-full w-full object-cover transition-all duration-500 grayscale hover:grayscale-0"
-                    src={HamdyBlackBG}
+                    className="h-full w-full object-cover transition-all duration-500 "
+                    src={ProfessionalPhoto}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                  <div className="absolute inset-0 " />
                 </div>
 
                 <div className="hero-tilt-inner glass-card absolute -left-8 -top-4 max-w-[200px] rounded-xl border border-teal-edge-soft p-4 shadow-xl">

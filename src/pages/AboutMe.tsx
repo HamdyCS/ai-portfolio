@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Icon } from "../lib/Icon";
 import { personalInfo } from "../data/personal";
-import DarkLogo from "../assets/DarkLogo.png";
+import ProfessionalPhoto from "../assets/ProfessionalPhoto.jpeg";
 import Container from "../components/layout/Container";
 import { Helmet } from "react-helmet";
 
@@ -135,9 +135,9 @@ export function AboutMe() {
             <div className="absolute inset-0 scale-150 blur-3xl opacity-60 logo-glow" />
 
             {/* Animated Logo */}
-            <div className="relative z-10 w-full max-w-[300px] animate-float-logo">
+            <div className="relative z-10 w-full rounded-full max-w-[300px] overflow-hidden border border-glassline shadow-2xl transition-all duration-500 hover:scale-105">
               <img
-                src={DarkLogo}
+                src={ProfessionalPhoto}
                 alt={personalInfo.name}
                 className="w-full h-auto"
               />

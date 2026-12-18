@@ -23,7 +23,7 @@ export const personalInfo: PersonalInfo = {
   email: "hamdydkhaled59990@gmail.com",
   linkedin: "https://www.linkedin.com/in/hamdy-khaled-dev",
   github: "https://github.com/HamdyCS",
-  whatsapp: "https://api.whatsapp.com/send/?phone=%2B201204076519&text&type=phone_number&app_absent=0",
+  whatsapp: "https://api.whatsapp.com/send/?phone=%2B201036998981&text&type=phone_number&app_absent=0",
   location: "Egypt",
   locationAr: "مصر",
   yearsOfExperience: 2,
