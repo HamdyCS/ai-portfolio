@@ -13,6 +13,18 @@
       name="description"
       content="Hamdy Khaled — Full Stack Developer specializing in ASP.NET Core and React. Building scalable, high-performance web applications with clean architecture."
     />
+    <script>
+      // Apply the saved theme before first paint to avoid a light→dark flash on reload.
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          /* localStorage unavailable — keep default light theme */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

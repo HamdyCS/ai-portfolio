@@ -185,6 +185,8 @@
    Light mode values
 --------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
+
   /* surfaces */
   --color-primary: #2dd4bf;
   --t-background: oklch(98.4% 0.003 247.858);
@@ -395,6 +397,8 @@
    Dark mode values
 --------------------------------------------------------------------------- */
 .dark {
+  color-scheme: dark;
+
   /* -----------------------------------------------------------------------
      Surfaces
   ----------------------------------------------------------------------- */
@@ -736,17 +740,26 @@ body {
 
 .hero-illustration-container {
   perspective: 1000px;
-  transform-style: preserve-3d;
 }
 
 .hero-tilt-wrapper {
   transition: transform 0.15s ease-out;
-  transform-style: preserve-3d;
   position: relative;
 }
 
+/* No preserve-3d/translateZ here: Chrome mis-composites backdrop-filter and
+   card shadows inside a preserve-3d subtree while the parent transform is
+   updated, leaking a ghost rectangle beside the Tech Stack glass card when the
+   pointer leaves onto the browser UI. Perspective on the container keeps the
+   tilt effect without the 3D flattening glitch. */
 .hero-tilt-inner {
-  transform: translateZ(30px);
+  transform: none;
+}
+
+.hero-illustration-container .glass-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--t-card) 88%, transparent);
 }
 
 .hero-magnetic-glow {
@@ -761,9 +774,15 @@ body {
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s ease;
+  /* The gradient center is driven by --hero-mouse-x/y; repaint only the
+     gradient instead of letting a transform change re-rasterize the layer. */
+  will-change: opacity;
 }
 
-.hero-illustration-container:hover .hero-magnetic-glow {
+/* Glow visibility is toggled from JS (`.glow-on`) instead of CSS `:hover`:
+   hover state can get stuck when the cursor moves onto the browser UI
+   (Chrome toolbar/tabs), which left the glow frozen on screen. */
+.hero-illustration-container.glow-on .hero-magnetic-glow {
   opacity: 1;
 }
 
